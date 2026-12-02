@@ -14,7 +14,6 @@ cocos2d::CCNode* BSLCommandsPopup::getLastButton() {
 
 void BSLCommandsPopup::onBuildWindowContent() {
     EditorCommandsPopup::onBuildWindowContent();
-    geode::log::debug("OnBuildWindowContent called");
     if ((Mod::get()->getSettingValue<std::string>("loopVersion")) == "separate buttons") {
         addCommandButton("minimal spawn loop",EditorCommand::CreateLoop);
         addCommandButton("boilerplate spawn loop",EditorCommand::CreateLoop);
@@ -25,7 +24,6 @@ void BSLCommandsPopup::onBuildWindowContent() {
 void BSLCommandsPopup::addCommandButton(const char *p0, EditorCommand p1) {
     EditorCommandsPopup::addCommandButton(p0, p1);
     CCNode* btn=getLastButton();
-    geode::log::debug("Adding command button: p0={}",p0);
     if (btn==nullptr) {
         return;
     }
@@ -35,7 +33,7 @@ void BSLCommandsPopup::addCommandButton(const char *p0, EditorCommand p1) {
 }
 
 void BSLCommandsPopup::onCommand(cocos2d::CCObject *sender) {
-    CCMenuItemSpriteExtra* sprite=(CCMenuItemSpriteExtra*)sender;
+    CCNode* sprite=(CCNode*)sender;
     BSLEditorUI* UI = (BSLEditorUI*)m_editorUI;
     if (sprite!=nullptr) {
         if (sprite->getID()=="minimal spawn loop"_spr) {
@@ -48,5 +46,4 @@ void BSLCommandsPopup::onCommand(cocos2d::CCObject *sender) {
         }
     }
     EditorCommandsPopup::onCommand(sender);
-
 }

@@ -30,8 +30,6 @@ class $modify(BSLEditorUI, EditorUI) {
     // used for button callbacks
     void optLoop();
     void bpLoop();
-	//HOOKS: 
-	//Create a spawn loop
+	//Hook to create a spawn loop
 	void createLoop();
-    
 };

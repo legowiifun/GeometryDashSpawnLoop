@@ -18,6 +18,7 @@ class $modify(BSLCommandsPopup, EditorCommandsPopup) {
      */
     CCNode* getLastButton();
 
+    //HOOKS: 
     void onBuildWindowContent();
     void addCommandButton(char const* p0, EditorCommand p1);
     void onCommand(cocos2d::CCObject* sender);

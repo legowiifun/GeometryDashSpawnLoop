@@ -1,3 +1,7 @@
+# 1.1.0
+- 2.2091 support!
+- Now the separate buttons mode puts them in the new EditorCommandPopup, instead of the pause menu. 
+- Bug fixes
 # 1.0.5
 - 2.208 support!
 - Temporarily removed Android support.
