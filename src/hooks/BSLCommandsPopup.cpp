@@ -36,9 +36,17 @@ void BSLCommandsPopup::addCommandButton(const char *p0, EditorCommand p1) {
 
 void BSLCommandsPopup::onCommand(cocos2d::CCObject *sender) {
     CCMenuItemSpriteExtra* sprite=(CCMenuItemSpriteExtra*)sender;
-    
-    EditorCommandsPopup::onCommand(sender);
+    BSLEditorUI* UI = (BSLEditorUI*)m_editorUI;
     if (sprite!=nullptr) {
-        geode::log::debug("Calling onCommand: sender={}",sprite->getID());
+        if (sprite->getID()=="minimal spawn loop"_spr) {
+            UI->optLoop();
+            return;
+        }
+        if (sprite->getID()=="boilerplate spawn loop"_spr) {
+            UI->bpLoop();
+            return;
+        }
     }
+    EditorCommandsPopup::onCommand(sender);
+
 }
