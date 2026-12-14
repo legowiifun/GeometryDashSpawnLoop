@@ -15,32 +15,37 @@ cocos2d::CCNode* BSLCommandsPopup::getLastButton() {
 void BSLCommandsPopup::onBuildWindowContent() {
     EditorCommandsPopup::onBuildWindowContent();
     if ((Mod::get()->getSettingValue<std::string>("loopVersion")) == "separate buttons") {
-        addCommandButton("minimal spawn loop",EditorCommand::CreateLoop);
-        addCommandButton("boilerplate spawn loop",EditorCommand::CreateLoop);
-        onWindowResized();
+        this->setUserFlag("adding-buttons"_spr, true);
+        EditorCommandsPopup::addCommandButton("Minimal Spawn Loop", EditorCommand::CreateLoop);
+        EditorCommandsPopup::addCommandButton("Boilerplate Spawn Loop", EditorCommand::CreateLoop);
+        this->setUserFlag("adding-buttons"_spr, false);
+        EditorCommandsPopup::layoutCommandButtons();
     }
 }
 
-void BSLCommandsPopup::addCommandButton(const char *p0, EditorCommand p1) {
+void BSLCommandsPopup::addCommandButton(const char* p0, EditorCommand p1) {
     EditorCommandsPopup::addCommandButton(p0, p1);
-    CCNode* btn=getLastButton();
-    if (btn==nullptr) {
+    if (!this->getUserFlag("adding-buttons"_spr)) {
         return;
     }
-    if (btn->getID()=="") {
-        btn->setID(""_spr+std::string(p0));
+    CCNode* btn = getLastButton();
+    if (!btn) {
+        return;
+    }
+    if (btn->getID().empty()) {
+        btn->setID(fmt::format("{}"_spr, geode::utils::string::toLower(geode::utils::string::replace(p0, " ", "-"))));
     }
 }
 
-void BSLCommandsPopup::onCommand(cocos2d::CCObject *sender) {
+void BSLCommandsPopup::onCommand(cocos2d::CCObject* sender) {
     CCNode* node=(CCNode*)sender;
     BSLEditorUI* UI = (BSLEditorUI*)m_editorUI;
-    if (node!=nullptr) {
-        if (node->getID()=="minimal spawn loop"_spr) {
+    if (node) {
+        if (node->getID() == "minimal-spawn-loop"_spr) {
             UI->optLoop();
             return;
         }
-        if (node->getID()=="boilerplate spawn loop"_spr) {
+        if (node->getID() == "boilerplate-spawn-loop"_spr) {
             UI->bpLoop();
             return;
         }
