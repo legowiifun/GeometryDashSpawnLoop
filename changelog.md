@@ -1,3 +1,5 @@
+# 1.1.1
+- The mod no longer adds IDs to buttons that it does not add.
 # 1.1.0
 - 2.2091 support!
 - Now the separate buttons mode puts them in the new EditorCommandPopup, instead of the pause menu. 

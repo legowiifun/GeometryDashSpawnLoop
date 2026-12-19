@@ -17,7 +17,7 @@ void BSLCommandsPopup::onBuildWindowContent() {
     if ((Mod::get()->getSettingValue<std::string>("loopVersion")) == "separate buttons") {
         addCommandButton("minimal spawn loop",EditorCommand::CreateLoop);
         addCommandButton("boilerplate spawn loop",EditorCommand::CreateLoop);
-        onWindowResized();
+        layoutCommandButtons();
     }
 }
 
@@ -27,8 +27,11 @@ void BSLCommandsPopup::addCommandButton(const char *p0, EditorCommand p1) {
     if (btn==nullptr) {
         return;
     }
-    if (btn->getID()=="") {
-        btn->setID(""_spr+std::string(p0));
+    std::string name=std::string(p0);
+    if (name=="minimal spawn loop") {
+        btn->setID("minimal-spawn-loop"_spr);
+    } else if (name=="boilerplate spawn loop") {
+        btn->setID("boilerplate-spawn-loop"_spr);
     }
 }
 
@@ -36,11 +39,11 @@ void BSLCommandsPopup::onCommand(cocos2d::CCObject *sender) {
     CCNode* node=(CCNode*)sender;
     BSLEditorUI* UI = (BSLEditorUI*)m_editorUI;
     if (node!=nullptr) {
-        if (node->getID()=="minimal spawn loop"_spr) {
+        if (node->getID()=="minimal-spawn-loop"_spr) {
             UI->optLoop();
             return;
         }
-        if (node->getID()=="boilerplate spawn loop"_spr) {
+        if (node->getID()=="boilerplate-spawn-loop"_spr) {
             UI->bpLoop();
             return;
         }
