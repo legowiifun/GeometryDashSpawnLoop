@@ -13,6 +13,9 @@
 using namespace geode::prelude;
 
 class $modify(BSLCommandsPopup, EditorCommandsPopup) {
+    struct Fields {
+        bool creatingMyButtons = false;
+    };
     /**
     A utility function to get the last button
      */

@@ -15,14 +15,19 @@ cocos2d::CCNode* BSLCommandsPopup::getLastButton() {
 void BSLCommandsPopup::onBuildWindowContent() {
     EditorCommandsPopup::onBuildWindowContent();
     if ((Mod::get()->getSettingValue<std::string>("loopVersion")) == "separate buttons") {
+        m_fields->creatingMyButtons=true;
         addCommandButton("minimal spawn loop",EditorCommand::CreateLoop);
         addCommandButton("boilerplate spawn loop",EditorCommand::CreateLoop);
+        m_fields->creatingMyButtons=false;
         layoutCommandButtons();
     }
 }
 
 void BSLCommandsPopup::addCommandButton(const char *p0, EditorCommand p1) {
     EditorCommandsPopup::addCommandButton(p0, p1);
+    if (!m_fields->creatingMyButtons) {
+        return;
+    }
     CCNode* btn=getLastButton();
     if (btn==nullptr) {
         return;
