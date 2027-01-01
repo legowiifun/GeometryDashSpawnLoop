@@ -22,7 +22,8 @@
 				"minimal spawn loop",
 				"spawn loop with boilerplate",
 				"separate buttons"
-			]
+			],
+			"requires-restart": true
 		}
 	},
 	"dependencies": {

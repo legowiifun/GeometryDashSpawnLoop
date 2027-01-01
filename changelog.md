@@ -1,5 +1,6 @@
 # 1.1.2
 - Use TolerableEditorCommands as a better and easier way to add new editor commands to the EditorCommandsPopup
+- Unfortunately, due to limitations in the API, changing the spawn loop settings now requires a game restart
 # 1.1.1
 - The mod no longer adds IDs to buttons that it does not add.
 # 1.1.0
