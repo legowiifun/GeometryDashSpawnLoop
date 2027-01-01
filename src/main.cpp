@@ -1,4 +1,5 @@
 #include "hooks/BSLEditorUI.hpp"
+#include <raydeeux.tolerableeditorcommands/api.hpp>
 
 // Add to the new system
 $on_game(Loaded) {
