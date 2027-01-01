@@ -1,3 +1,5 @@
+# 1.1.2
+- Use TolerableEditorCommands as a better and easier way to add new editor commands to the EditorCommandsPopup
 # 1.1.1
 - The mod no longer adds IDs to buttons that it does not add.
 # 1.1.0

@@ -1,5 +1,7 @@
 # How to add buttons to the EditorCommandsPopup without TolerableEditorCommands
-This was a really difficult task I had to undertake for this mod, so I am documenting how to do it if anyone else wants to add buttons to this popup. The code is in src/hooks/BSLCommandsPopup.hpp and src/hooks/BSLCommandsPopup.cpp. 
+This was a really difficult task I had to undertake for earlier versions this mod, so I am documenting how to do it if anyone else wants to add buttons to this popup without TolerableEditorCommands. The code is in src/hooks/BSLCommandsPopup.hpp and src/hooks/BSLCommandsPopup.cpp. 
+
+This is NOT recommended now, as TolerableEditorCommands provides a much easier to use API that has the same effect. 
 
 ## Adding a button
 First you will want to hook the onBuildWindowContent() function. init(p0) is inlined on Windows, so it is not reccomended here. Then, after calling the original, call addCommandButton(p0, p1). The value of p1 does not matter, but p0 is the text in your button. This will add the button, but does not add any functionality.

@@ -1,4 +1,4 @@
-/** Comment this out - not needed anymore!
+/** Comment this out - not needed anymore! I am keeping the file for keepsake, and in case it is needed in the future
 #include "BSLCommandsPopup.hpp"
 
 cocos2d::CCNode* BSLCommandsPopup::getLastButton() {
