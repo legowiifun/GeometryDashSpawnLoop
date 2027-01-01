@@ -1,3 +1,4 @@
+/** Comment this out - not needed anymore!
 #include "BSLCommandsPopup.hpp"
 
 cocos2d::CCNode* BSLCommandsPopup::getLastButton() {
@@ -55,3 +56,4 @@ void BSLCommandsPopup::onCommand(cocos2d::CCObject *sender) {
     }
     EditorCommandsPopup::onCommand(sender);
 }
+**/

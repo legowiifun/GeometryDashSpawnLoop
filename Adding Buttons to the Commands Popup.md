@@ -1,4 +1,4 @@
-# How to add buttons to the EditorCommandsPopup
+# How to add buttons to the EditorCommandsPopup without TolerableEditorCommands
 This was a really difficult task I had to undertake for this mod, so I am documenting how to do it if anyone else wants to add buttons to this popup. The code is in src/hooks/BSLCommandsPopup.hpp and src/hooks/BSLCommandsPopup.cpp. 
 
 ## Adding a button
